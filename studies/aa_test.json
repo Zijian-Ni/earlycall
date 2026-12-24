@@ -1,0 +1,11 @@
+{
+  "tasks": 500,
+  "repetitions": 4000,
+  "disagree": 0.2,
+  "false_winner_rate": {
+    "once_at_the_end": 0.044,
+    "peek_every_task": 0.233,
+    "peek_every_50": 0.1412,
+    "earlycall_every_task": 0.0293
+  }
+}

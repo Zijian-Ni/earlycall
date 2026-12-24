@@ -1,0 +1,68 @@
+{
+ "evalId": "eval-fixture",
+ "results": {
+  "version": 3,
+  "results": [
+   {
+    "provider": {
+     "id": "echo",
+     "label": "base"
+    },
+    "promptIdx": 0,
+    "testIdx": 0,
+    "score": 0,
+    "success": false
+   },
+   {
+    "provider": {
+     "id": "echo",
+     "label": "new"
+    },
+    "promptIdx": 1,
+    "testIdx": 0,
+    "score": 1,
+    "success": true
+   },
+   {
+    "provider": {
+     "id": "echo",
+     "label": "base"
+    },
+    "promptIdx": 0,
+    "testIdx": 1,
+    "score": 1,
+    "success": true
+   },
+   {
+    "provider": {
+     "id": "echo",
+     "label": "new"
+    },
+    "promptIdx": 1,
+    "testIdx": 1,
+    "score": 1,
+    "success": true
+   },
+   {
+    "provider": {
+     "id": "echo",
+     "label": "new"
+    },
+    "promptIdx": 1,
+    "testIdx": 2,
+    "score": 0,
+    "success": false
+   },
+   {
+    "provider": {
+     "id": "echo",
+     "label": "base"
+    },
+    "promptIdx": 0,
+    "testIdx": 2,
+    "score": 1,
+    "success": true
+   }
+  ]
+ }
+}

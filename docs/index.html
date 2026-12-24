@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>earlycall: stop paying for evals that are already decided</title>
+<meta name="description" content="Call an LLM or agent eval as soon as the winner is settled, with a guaranteed error rate. Replay it on 135 real SWE-bench Verified submissions.">
+<meta property="og:title" content="earlycall">
+<meta property="og:description" content="Stop paying for evals that are already decided.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23101820'/><path d='M7 17l6 6L26 9' fill='none' stroke='white' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){var l;try{l=localStorage.getItem("earlycall.lang")}catch(e){}l=l||(/^zh/i.test(navigator.language)?"zh":"en");var h=document.documentElement;h.dataset.lang=l;h.lang=l==="zh"?"zh-CN":"en"})();
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">earlycall</a>
+  <nav>
+    <a href="#install"><span class="en">Install</span><span class="zh">安装</span></a>
+    <a href="https://github.com/Zijian-Ni/earlycall">GitHub</a>
+    <button id="lang" type="button" aria-label="Switch language / 切换语言"><span class="en">中文</span><span class="zh">English</span></button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="lead">
+    <h1><span class="en">Stop paying for evals that are already decided.</span><span class="zh">胜负已定的评测，别再烧钱跑了。</span></h1>
+    <p class="deck">
+      <span class="en">An election desk does not wait for the last ballot, and it does not guess either. earlycall does the same for A/B evals of models and agents: it watches results come in and names the winner once the remaining tasks cannot plausibly change it.</span>
+      <span class="zh">选举夜的计票台不会等到最后一张票，但也不会瞎猜。earlycall 把这套做法用在模型和 Agent 的 A/B 评测上：盯着结果一题题出来，等剩下的题基本不可能翻盘时，就宣布赢家。</span>
+    </p>
+  </section>
+
+  <section class="desk" aria-labelledby="race-h">
+    <h2 id="race-h" class="sr"><span class="en">Replay a real race</span><span class="zh">回放一场真实对比</span></h2>
+    <div class="controls">
+      <label class="arm a"><span class="key" aria-hidden="true"></span><span class="sr"><span class="en">First system</span><span class="zh">第一个系统</span></span><select id="selA"></select></label>
+      <span class="vs"><span class="en">against</span><span class="zh">对</span></span>
+      <label class="arm b"><span class="key" aria-hidden="true"></span><span class="sr"><span class="en">Second system</span><span class="zh">第二个系统</span></span><select id="selB"></select></label>
+      <button id="again" type="button" class="main"><span class="en">Run again in a new order</span><span class="zh">换个顺序再跑</span></button>
+    </div>
+    <p id="call" class="call" aria-live="polite"></p>
+    <div id="race" class="plot"></div>
+    <p class="note">
+      <span class="en">Real per-task results from SWE-bench Verified, 500 tasks, revealed in random order. The band is where the final margin can still land. When it clears zero, the race is over.</span>
+      <span class="zh">数据是 SWE-bench Verified 官方公开的逐题结果，共 500 题，按随机顺序揭晓。色带是最终分差还可能落在的范围，整条离开零线时，胜负就定了。</span>
+    </p>
+  </section>
+
+  <section aria-labelledby="ranks-h">
+    <h2 id="ranks-h"><span class="en" id="ranks-en"></span><span class="zh" id="ranks-zh"></span></h2>
+    <p class="body">
+      <span class="en">Each line covers the ranks a submission cannot be told apart from, using all 500 tasks and an exact McNemar test at 5%. Neighbours on a leaderboard are close by construction, so this is not a flaw in the benchmark. It is a reason not to read one rank as better than the next. Pick a row to race it against first place.</span>
+      <span class="zh">每条横线覆盖的名次，都和这份提交分不出高下（500 题全部用上，精确 McNemar 检验，5% 水平）。榜单上相邻的名次本来就接近，这不是基准的毛病，只是说明别把「高一名」当成「更强」。点一行，就让它和第一名比一场。</span>
+    </p>
+    <div id="ranks" class="ranks"></div>
+  </section>
+
+  <section class="two" aria-labelledby="peek-h">
+    <div>
+      <h2 id="peek-h"><span class="en">Watching the p&#8209;value invents winners</span><span class="zh">盯着 p 值看，会看出假赢家</span></h2>
+      <p class="body">
+        <span class="en">Two identical systems, 500 tasks, 4,000 repetitions. How often does each habit announce a winner that does not exist?</span>
+        <span class="zh">两个完全相同的系统，500 题，重复 4,000 次。各种习惯有多大概率宣布一个并不存在的赢家？</span>
+      </p>
+      <div id="peek" class="bars"></div>
+    </div>
+    <div>
+      <h2><span class="en">Big gaps end early, small gaps do not</span><span class="zh">差距大才省得多，差距小省不了</span></h2>
+      <p class="body">
+        <span class="en">Tasks run before the call (median), across <span class="races"></span> replays of top-50 submissions. <span class="wrong"></span> named the wrong side.</span>
+        <span class="zh">在前 50 名之间回放 <span class="races"></span> 场，宣布胜负时跑了多少题（中位数）。叫错的有 <span class="wrong"></span> 场。</span>
+      </p>
+      <div id="save" class="bars"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="calc-h">
+    <h2 id="calc-h"><span class="en">Can I stop my run now?</span><span class="zh">我手上这个评测能停了吗？</span></h2>
+    <p class="body">
+      <span class="en">Count only tasks both systems have finished, launched in random order.</span>
+      <span class="zh">只数两边都跑完的题，而且题目得是按随机顺序启动的。</span>
+    </p>
+    <form id="calc" class="calc" onsubmit="return false">
+      <label><span class="en">Tasks in the benchmark</span><span class="zh">基准一共几题</span><input name="n" type="number" min="1" max="20000" value="500" inputmode="numeric"></label>
+      <label><span class="en">Only A solved</span><span class="zh">只有 A 做对</span><input name="w" type="number" min="0" value="38" inputmode="numeric"></label>
+      <label><span class="en">Only B solved</span><span class="zh">只有 B 做对</span><input name="l" type="number" min="0" value="15" inputmode="numeric"></label>
+      <label><span class="en">Same result on both</span><span class="zh">两边结果相同</span><input name="s" type="number" min="0" value="150" inputmode="numeric"></label>
+    </form>
+    <p id="answer" class="call" aria-live="polite"></p>
+  </section>
+
+  <section id="install" aria-labelledby="inst-h">
+    <h2 id="inst-h"><span class="en">Use it with the harness you have</span><span class="zh">接到你现有的评测上</span></h2>
+    <p class="body">
+      <span class="en">Python 3.10 or newer, no dependencies.</span>
+      <span class="zh">Python 3.10 以上，没有任何依赖。</span>
+    </p>
+    <pre><code>pip install git+https://github.com/Zijian-Ni/earlycall</code></pre>
+    <dl class="ways">
+      <dt><span class="en">Follow a run that is already going</span><span class="zh">盯一个正在跑的评测</span></dt>
+      <dd><pre><code>earlycall watch results.jsonl --n 500 --order order.txt \
+  --exec "pkill -f my-eval"</code></pre></dd>
+      <dt><span class="en">Let it launch the tasks</span><span class="zh">让它来启动任务</span></dt>
+      <dd><pre><code>earlycall run --tasks tasks.txt \
+  --arm old="./solve.sh old {task}" --arm new="./solve.sh new {task}"</code></pre></dd>
+      <dt><span class="en">Compare two finished runs</span><span class="zh">比较两份跑完的结果</span></dt>
+      <dd><pre><code>earlycall compare old.json new.json --gate</code></pre></dd>
+    </dl>
+    <p class="body">
+      <span class="en">Reads Inspect logs, promptfoo output, SWE-bench reports, and any JSONL or CSV with a task and a score. <a href="https://github.com/Zijian-Ni/earlycall#readme">Documentation and method</a>.</span>
+      <span class="zh">能读 Inspect 日志、promptfoo 输出、SWE-bench 报告，以及任何带题号和得分的 JSONL 或 CSV。<a href="https://github.com/Zijian-Ni/earlycall/blob/main/README.zh-CN.md">文档与方法</a>。</span>
+    </p>
+  </section>
+
+  <section aria-labelledby="limits-h">
+    <h2 id="limits-h"><span class="en">What it will not do</span><span class="zh">它做不到的事</span></h2>
+    <ul class="limits">
+      <li><span class="en"><b>Rescue a biased order.</b> The guarantee needs tasks in random order, counted as scheduled. Fast tasks finish first and tend to be easy; counting them first breaks everything. <code>run</code> handles this for you, <code>watch</code> needs <code style="white-space:nowrap">--order</code>.</span><span class="zh"><b>救不了有偏的顺序。</b>保证的前提是题目随机排序，并按启动顺序计数。跑得快的题先出结果，往往也更简单，先数它们就全毁了。<code>run</code> 会自动处理，<code>watch</code> 需要传 <code style="white-space:nowrap">--order</code>。</span></li>
+      <li><span class="en"><b>Settle a two-task gap cheaply.</b> When systems are nearly level, almost every task is needed, and it will say so.</span><span class="zh"><b>省不了势均力敌的对比。</b>两边只差一两题时，几乎每一题都得跑，它会直说还分不出来。</span></li>
+      <li><span class="en"><b>Prove one model is better in general.</b> The default question is who wins <em>these</em> tasks. Ask about tasks like these with <code>--target population</code>; it needs more evidence.</span><span class="zh"><b>证明不了谁总体更强。</b>默认回答的是谁赢下<em>这批</em>题。想问同类题目上谁更强，用 <code>--target population</code>，需要的证据更多。</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <span class="en">Results data: <a href="https://github.com/SWE-bench/experiments">SWE-bench/experiments</a>, commit <span class="commit"></span>. Independent project, not affiliated with SWE-bench or any listed team. MIT licence, by <a href="https://github.com/Zijian-Ni">Zijian Ni</a>.</span>
+    <span class="zh">结果数据来自 <a href="https://github.com/SWE-bench/experiments">SWE-bench/experiments</a>，提交 <span class="commit"></span>。独立项目，与 SWE-bench 及榜上团队没有关联。MIT 许可，作者 <a href="https://github.com/Zijian-Ni">Zijian Ni</a>。</span>
+  </p>
+</footer>
+<div id="tip" class="tip" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

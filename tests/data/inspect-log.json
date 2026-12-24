@@ -1,0 +1,467 @@
+{
+ "version": 2,
+ "status": "success",
+ "eval": {
+  "task": "arith",
+  "model": "mockllm/model",
+  "created": "2026-12-24T13:55:59+00:00"
+ },
+ "samples": [
+  {
+   "id": "q0",
+   "epoch": 1,
+   "target": "1",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q1",
+   "epoch": 1,
+   "target": "2",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q10",
+   "epoch": 1,
+   "target": "11",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "6",
+     "explanation": "6",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "6",
+     "explanation": "6",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q11",
+   "epoch": 1,
+   "target": "12",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "6",
+     "explanation": "6",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "6",
+     "explanation": "6",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q2",
+   "epoch": 1,
+   "target": "3",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "2",
+     "explanation": "2",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "2",
+     "explanation": "2",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q3",
+   "epoch": 1,
+   "target": "4",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "2",
+     "explanation": "2",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "2",
+     "explanation": "2",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q4",
+   "epoch": 1,
+   "target": "5",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "3",
+     "explanation": "3",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "3",
+     "explanation": "3",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q5",
+   "epoch": 1,
+   "target": "6",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "3",
+     "explanation": "3",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "3",
+     "explanation": "3",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q6",
+   "epoch": 1,
+   "target": "7",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q7",
+   "epoch": 1,
+   "target": "8",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q8",
+   "epoch": 1,
+   "target": "9",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "5",
+     "explanation": "5",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "5",
+     "explanation": "5",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q9",
+   "epoch": 1,
+   "target": "10",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "5",
+     "explanation": "5",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "5",
+     "explanation": "5",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q0",
+   "epoch": 2,
+   "target": "1",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q1",
+   "epoch": 2,
+   "target": "2",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q10",
+   "epoch": 2,
+   "target": "11",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "12",
+     "explanation": "12",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "12",
+     "explanation": "12",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q11",
+   "epoch": 2,
+   "target": "12",
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "12",
+     "explanation": "12",
+     "history": []
+    },
+    "includes": {
+     "value": "C",
+     "answer": "12",
+     "explanation": "12",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q2",
+   "epoch": 2,
+   "target": "3",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "8",
+     "explanation": "8",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "8",
+     "explanation": "8",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q3",
+   "epoch": 2,
+   "target": "4",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "8",
+     "explanation": "8",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "8",
+     "explanation": "8",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q4",
+   "epoch": 2,
+   "target": "5",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "9",
+     "explanation": "9",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "9",
+     "explanation": "9",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q5",
+   "epoch": 2,
+   "target": "6",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "9",
+     "explanation": "9",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "9",
+     "explanation": "9",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q6",
+   "epoch": 2,
+   "target": "7",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q7",
+   "epoch": 2,
+   "target": "8",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "no idea",
+     "explanation": "no idea",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q8",
+   "epoch": 2,
+   "target": "9",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "11",
+     "explanation": "11",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "11",
+     "explanation": "11",
+     "history": []
+    }
+   }
+  },
+  {
+   "id": "q9",
+   "epoch": 2,
+   "target": "10",
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "11",
+     "explanation": "11",
+     "history": []
+    },
+    "includes": {
+     "value": "I",
+     "answer": "11",
+     "explanation": "11",
+     "history": []
+    }
+   }
+  }
+ ]
+}

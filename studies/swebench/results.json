@@ -1,0 +1,95 @@
+{
+  "commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+  "submissions": 135,
+  "leaderboard": {
+    "adjacent_top40_significant": 0,
+    "adjacent_all": 134,
+    "adjacent_all_significant": 4,
+    "first_rank_separable_from_1": 9,
+    "median_ranks_below_not_separable_top50": 10.0
+  },
+  "replay_top50": {
+    "overall": {
+      "races": 4816,
+      "median_tasks": 301.0,
+      "p90_tasks": 496,
+      "mean_saved": 0.4015,
+      "early": 0.978,
+      "wrong": 1,
+      "peek_wrong": 25
+    },
+    "by_gap": [
+      {
+        "gap": [
+          1,
+          4
+        ],
+        "races": 500,
+        "median_tasks": 498.0,
+        "p90_tasks": 500,
+        "mean_saved": 0.0073,
+        "early": 0.788,
+        "wrong": 1,
+        "peek_wrong": 12
+      },
+      {
+        "gap": [
+          5,
+          9
+        ],
+        "races": 468,
+        "median_tasks": 489.0,
+        "p90_tasks": 495,
+        "mean_saved": 0.0445,
+        "early": 1.0,
+        "wrong": 0,
+        "peek_wrong": 8
+      },
+      {
+        "gap": [
+          10,
+          19
+        ],
+        "races": 948,
+        "median_tasks": 429.0,
+        "p90_tasks": 471,
+        "mean_saved": 0.1971,
+        "early": 1.0,
+        "wrong": 0,
+        "peek_wrong": 1
+      },
+      {
+        "gap": [
+          20,
+          39
+        ],
+        "races": 1656,
+        "median_tasks": 266.0,
+        "p90_tasks": 370,
+        "mean_saved": 0.4886,
+        "early": 1.0,
+        "wrong": 0,
+        "peek_wrong": 4
+      },
+      {
+        "gap": [
+          40,
+          500
+        ],
+        "races": 1244,
+        "median_tasks": 123.0,
+        "p90_tasks": 226,
+        "mean_saved": 0.7343,
+        "early": 1.0,
+        "wrong": 0,
+        "peek_wrong": 0
+      }
+    ]
+  },
+  "exact_ties": {
+    "pairs": 37,
+    "ours": 3,
+    "peek": 47,
+    "races": 740
+  }
+}
